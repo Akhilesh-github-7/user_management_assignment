@@ -1,0 +1,15 @@
+<h2>Security & Configuration Control Node</h2>
+    
+    <div class="settings-container">
+      <mat-card class="settings-card">
+        <h3>Administrative Password Adjustment</h3>
+        <form [formGroup]="passwordForm" (ngSubmit)="changePassword()">
+          <mat-form-field appearance="fill" class="full-width">
+            <mat-label>Target New Security Keyphrase</mat-label>
+            <input matInput type="password" formControlName="newPassword">
+          </mat-form-field>
+          
+          <button mat-raised-button color="accent" type="submit" [disabled]="passwordForm.invalid">Commit Security Change</button>
+        </form>
+      </mat-card>
+    </div>

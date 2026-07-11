@@ -1,0 +1,43 @@
+<div class="container-split">
+    <div class="table-section">
+      <h3>Live Object Directory</h3>
+      
+      <mat-form-field appearance="outline" class="search-field">
+        <mat-label>Search Engine Filter</mat-label>
+        <input matInput [formControl]="searchControl" placeholder="Filter by metadata attribute...">
+      </mat-form-field>
+
+      <table mat-table [dataSource]="filteredUsers()" class="mat-elevation-z1">
+        <ng-container matColumnDef="id"><th mat-header-cell *matHeaderCellDef> ID </th><td mat-cell *matCellDef="let element"> {{element.id}} </td></ng-container>
+        <ng-container matColumnDef="name"><th mat-header-cell *matHeaderCellDef> Name </th><td mat-cell *matCellDef="let element"> {{element.name}} </td></ng-container>
+        <ng-container matColumnDef="email"><th mat-header-cell *matHeaderCellDef> Email </th><td mat-cell *matCellDef="let element"> {{element.email}} </td></ng-container>
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef> Modifications </th>
+          <td mat-cell *matCellDef="let element">
+            <button mat-icon-button color="primary" (click)="selectUserForEdit(element)"><mat-icon>edit</mat-icon></button>
+            <button mat-icon-button color="warn" (click)="deleteUser(element.id)"><mat-icon>delete</mat-icon></button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      </table>
+    </div>
+
+    <div class="form-section">
+      <mat-card class="crud-card">
+        <h3>{{ isEditMode() ? 'Update Entity' : 'Inject New Entity' }}</h3>
+        <form [formGroup]="userForm" (ngSubmit)="saveUser()">
+          <mat-form-field appearance="fill" class="full-width"><mat-label>Complete Name</mat-label><input matInput formControlName="name"></mat-form-field>
+          <mat-form-field appearance="fill" class="full-width"><mat-label>Electronic Mail</mat-label><input matInput type="email" formControlName="email"></mat-form-field>
+          <mat-form-field appearance="fill" class="full-width"><mat-label>Phone String</mat-label><input matInput formControlName="phone"></mat-form-field>
+          <mat-form-field appearance="fill" class="full-width"><mat-label>Geographic Location Address</mat-label><input matInput formControlName="address"></mat-form-field>
+          
+          <div class="form-actions">
+            @if (isEditMode()) { <button mat-button type="button" (click)="resetForm()">Cancel</button> }
+            <button mat-raised-button color="primary" type="submit" [disabled]="userForm.invalid">Commit Storage Entry</button>
+          </div>
+        </form>
+      </mat-card>
+    </div>
+  </div>

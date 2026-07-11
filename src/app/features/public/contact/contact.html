@@ -1,0 +1,26 @@
+<div class="form-wrapper">
+    <mat-card class="contact-card">
+      <h2>Submit Communication Request</h2>
+      <form [formGroup]="contactForm" (ngSubmit)="onSubmit()">
+        <mat-form-field appearance="fill" class="full-width">
+          <mat-label>Your Name</mat-label>
+          <input matInput formControlName="name">
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="full-width">
+          <mat-label>Email Address</mat-label>
+          <input matInput type="email" formControlName="email">
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="full-width">
+          <mat-label>Message Structure</mat-label>
+          <textarea matInput rows="4" formControlName="message"></textarea>
+        </mat-form-field>
+
+        <div class="action-row">
+          <button mat-button routerLink="/">Back</button>
+          <button mat-raised-button color="primary" type="submit" [disabled]="contactForm.invalid">Send Message</button>
+        </div>
+      </form>
+    </mat-card>
+  </div>

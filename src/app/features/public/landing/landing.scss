@@ -1,0 +1,4 @@
+.spacer { flex: 1 1 auto; }
+    .hero-container { text-align: center; padding: 60px 20px; background: #f5f5f5; }
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; padding: 40px; }
+    .user-card { padding: 15px; }

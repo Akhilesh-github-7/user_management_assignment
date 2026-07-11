@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "email": "admin@example.com",
+    "name": "Akhilesh",
+    "phone": "+1-555-0199",
+    "address": "123 Innovation Way, Tech City",
+    "role": "Admin"
+  },
+  {
+    "id": 2,
+    "email": "sarah.j@example.com",
+    "name": "Sarah Jenkins",
+    "phone": "+1-555-0144",
+    "address": "456 Oak Avenue, Metroville",
+    "role": "User"
+  },
+  {
+    "id": 3,
+    "email": "michael.b@example.com",
+    "name": "Michael Brown",
+    "phone": "+1-555-0177",
+    "address": "789 Pine Road, Riverdale",
+    "role": "User"
+  }
+]

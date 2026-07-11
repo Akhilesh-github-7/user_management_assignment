@@ -1,0 +1,21 @@
+<mat-toolbar color="primary" class="admin-header">
+    <span>Admin Control Engine</span>
+    <span class="spacer"></span>
+    <button mat-flat-button color="warn" (click)="logout()">Terminate Session</button>
+  </mat-toolbar>
+  
+  <mat-sidenav-container class="admin-container">
+    <mat-sidenav mode="side" opened class="admin-sidebar">
+      <mat-nav-list>
+        <a mat-list-item routerLink="dashboard">Core Metrics</a>
+        <a mat-list-item routerLink="users">User Database</a>
+        <a mat-list-item routerLink="settings">System Preferences</a>
+        <hr />
+        <a mat-list-item routerLink="/">Exit to Public Site</a>
+      </mat-nav-list>
+    </mat-sidenav>
+    
+    <mat-sidenav-content class="admin-content">
+      <router-outlet />
+    </mat-sidenav-content>
+  </mat-sidenav-container>
